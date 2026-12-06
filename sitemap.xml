@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://blenderdeluxe.github.io/deluxecore-web/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/backroom.jpg</image:loc>
+      <image:title>Interior corridor rendered with DeluxeCore</image:title>
+      <image:caption>Corridor with emissive strip lights and glossy walls, rendered in DeluxeCore</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/cornell.jpg</image:loc>
+      <image:title>Cornell box validation render</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/vidrio.jpg</image:loc>
+      <image:title>Glass with dispersion</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/vidrio.jpg</image:loc>
+      <image:title>Prism light dispersion</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/metales.jpg</image:loc>
+      <image:title>Anisotropic metals</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/cera.jpg</image:loc>
+      <image:title>Wax with subsurface scattering</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/calado.jpg</image:loc>
+      <image:title>Alpha cutout foliage</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/hdri.jpg</image:loc>
+      <image:title>HDRI environment lighting</image:title>
+    </image:image>
+  </url>
+</urlset>

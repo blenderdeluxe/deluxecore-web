@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blenderdeluxe.github.io/deluxecore-web/sitemap.xml

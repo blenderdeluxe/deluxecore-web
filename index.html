@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeluxeCore — Physically Based Path Tracer for Blender</title>
+<meta name="description" content="DeluxeCore is a physically based path tracer for Blender: Vulkan GPU and CPU rendering, area lights, glass, caustics, HDRI lighting, AOVs, EXR output and a built-in denoiser.">
+<link rel="canonical" href="https://blenderdeluxe.github.io/deluxecore-web/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0d10">
+<meta name="author" content="DeluxeCore">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DeluxeCore">
+<meta property="og:title" content="DeluxeCore — Physically Based Path Tracer for Blender">
+<meta property="og:description" content="A path tracer built from scratch for Blender: Vulkan GPU + CPU, area lights, glass, caustics, HDRI, AOVs and denoising. See real renders.">
+<meta property="og:url" content="https://blenderdeluxe.github.io/deluxecore-web/">
+<meta property="og:image" content="https://blenderdeluxe.github.io/deluxecore-web/assets/img/og/deluxecore-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DeluxeCore render of an interior corridor lit by emissive strips">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeluxeCore — Physically Based Path Tracer for Blender">
+<meta name="twitter:description" content="A path tracer built from scratch for Blender: Vulkan GPU + CPU, area lights, glass, caustics, HDRI, AOVs and denoising.">
+<meta name="twitter:image" content="https://blenderdeluxe.github.io/deluxecore-web/assets/img/og/deluxecore-og.jpg">
+
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logo.svg">
+<link rel="preload" as="image" href="assets/img/gallery/vidrio.jpg" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://blenderdeluxe.github.io/deluxecore-web/#software",
+      "name": "DeluxeCore",
+      "alternateName": "DeluxeCore Render Engine",
+      "applicationCategory": "GraphicsApplication",
+      "applicationSubCategory": "Rendering engine",
+      "operatingSystem": "Windows, Linux",
+      "description": "Physically based path tracer for Blender with a Vulkan GPU backend and a multithreaded CPU backend. Area lights, glass, caustics, HDRI lighting, AOVs, EXR output and a built-in spatiotemporal denoiser.",
+      "url": "https://blenderdeluxe.github.io/deluxecore-web/",
+      "downloadUrl": "https://github.com/blenderdeluxe/deluxecore",
+      "codeRepository": "https://github.com/blenderdeluxe/deluxecore",
+      "programmingLanguage": ["C++", "GLSL"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Physically based path tracing",
+        "Vulkan compute GPU backend",
+        "Multithreaded CPU backend",
+        "Blender add-on with one-click export and render",
+        "Area lights: square, rectangle, disk and ellipse",
+        "Spot, point with radius and sun with angular diameter",
+        "HDRI lighting with importance sampling",
+        "Glass, refraction, dispersion and absorption",
+        "Subsurface scattering and wax",
+        "Metals with anisotropy and coating",
+        "Normal maps, alpha cutout and procedural materials",
+        "AOVs (albedo, normal, depth, position, AO)",
+        "Linear EXR and PNG output",
+        "Denoiser for diffuse and specular",
+        "Adaptive sampling"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://blenderdeluxe.github.io/deluxecore-web/#website",
+      "url": "https://blenderdeluxe.github.io/deluxecore-web/",
+      "name": "DeluxeCore",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://blenderdeluxe.github.io/deluxecore-web/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://blenderdeluxe.github.io/deluxecore-web/#org",
+      "name": "DeluxeCore",
+      "url": "https://blenderdeluxe.github.io/deluxecore-web/",
+      "logo": "https://blenderdeluxe.github.io/deluxecore-web/assets/img/logo.svg",
+      "sameAs": ["https://github.com/blenderdeluxe/deluxecore"]
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://blenderdeluxe.github.io/deluxecore-web/#gallery",
+      "name": "DeluxeCore render gallery",
+      "about": "Test renders produced with DeluxeCore",
+      "image": [
+        "https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/vidrio.jpg",
+        "https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/metales.jpg",
+        "https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/cornell.jpg",
+        "https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/texturas.jpg"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blenderdeluxe.github.io/deluxecore-web/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is DeluxeCore a replacement for Cycles?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Cycles is a mature production renderer with years of GPU optimisation. DeluxeCore is an independent path tracer built from scratch: it trades those years of tuning for a small, readable codebase you can study, modify and extend. It is not faster than Cycles on production scenes." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Blender versions does DeluxeCore support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "DeluxeCore ships with a Python add-on written against the Blender 4.x and 5.x API. It reads materials, lights and geometry through bpy, exports the scene to the .btr format and launches the renderer." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does DeluxeCore need a dedicated GPU?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The Vulkan backend runs on integrated graphics, and there is a multithreaded CPU backend that needs no GPU at all. Scenes with complex lighting render faster with more samples or a discrete GPU, but the engine boots and renders on modest hardware." }
+        },
+        {
+          "@type": "Question",
+          "name": "What can DeluxeCore render?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Physically based materials including dielectrics, glass with dispersion, metals with anisotropy, subsurface scattering, normal maps, alpha cutout, procedural textures, area, spot, point and sun lights, HDRI environments, depth of field, AOVs, linear EXR and denoised PNG output." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the source code available?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, the full C++17 and GLSL source is public on GitHub. The renderer has no external libraries: PNG and EXR writers, the BVH, the denoiser and the stochastic samplers are all part of the repository." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://blenderdeluxe.github.io/deluxecore-web/" },
+        { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://blenderdeluxe.github.io/deluxecore-web/#features" },
+        { "@type": "ListItem", "position": 3, "name": "Gallery", "item": "https://blenderdeluxe.github.io/deluxecore-web/#gallery" },
+        { "@type": "ListItem", "position": 4, "name": "FAQ", "item": "https://blenderdeluxe.github.io/deluxecore-web/#faq" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="DeluxeCore home">
+      <svg class="brand-mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#ff6a2b"/>
+        </linearGradient></defs>
+        <path d="M16 2 L29 9.5 V22.5 L16 30 L3 22.5 V9.5 Z" fill="none" stroke="url(#g)" stroke-width="2"/>
+        <circle cx="16" cy="16" r="4.5" fill="url(#g)"/>
+      </svg>
+      <span>DeluxeCore</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-sm" href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <img class="hero-bg" src="assets/img/gallery/vidrio.jpg" alt="Glass spheres refracting coloured light, rendered with DeluxeCore" width="1200" height="750" fetchpriority="high">
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Physically based path tracer for Blender</p>
+      <h1>DeluxeCore</h1>
+      <p class="lede">A render engine written from scratch in C++17 and Vulkan: unbiased path tracing, real area lights, glass with dispersion, HDRI lighting and a denoiser — driven from Blender with one click.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">Get DeluxeCore</a>
+        <a class="btn btn-ghost" href="#gallery">See the renders</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>2</strong> backends: Vulkan GPU + CPU</li>
+        <li><strong>0</strong> external libraries</li>
+        <li><strong>19</strong> validation scenes</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <h2>Everything a path tracer needs</h2>
+      <p class="section-lede">DeluxeCore is not a shader pack or a viewport trick. It builds its own acceleration structures, samples lights, integrates the rendering equation and writes linear output — the whole pipeline, in one repository.</p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Rewritten pipeline</h3>
+          <p>Acceleration BVH, triangle intersection, stochastic samplers, PNG and EXR writers, tone mapping and the denoiser are implemented inside the engine. No Embree, no OptiX, no OpenImageIO.</p>
+        </article>
+        <article class="card">
+          <h3>Unbiased path tracing</h3>
+          <p>Multiple importance sampling between lights and the BSDF, next-event estimation over a light BVH, importance-sampled HDRI environments and MIS for the background.</p>
+        </article>
+        <article class="card">
+          <h3>Blender-native workflow</h3>
+          <p>A Python add-on reads materials, lights and meshes through <code>bpy</code>, exports a compact <code>.btr</code> scene and launches the render. Renders come back to Blender with the AOVs attached.</p>
+        </article>
+      </div>
+
+      <h3 class="sub">Features in detail</h3>
+      <div class="feature-grid">
+        <div class="feature-col">
+          <h4>Materials</h4>
+          <ul class="ticks">
+            <li>Principled-style BSDF with roughness, metallic, IOR and transmission</li>
+            <li>Glass with refraction, absorption and dispersion</li>
+            <li>Subsurface scattering and wax</li>
+            <li>Anisotropic metals with clear coat and sheen</li>
+            <li>Normal maps, base color, roughness and emission textures</li>
+            <li>Alpha cutout for leaves and fences</li>
+            <li>Procedural noise, checker, gradient and Voronoi</li>
+          </ul>
+        </div>
+        <div class="feature-col">
+          <h4>Lighting</h4>
+          <ul class="ticks">
+            <li>Area lights: square, rectangle, disk and ellipse</li>
+            <li>Spot lights with blend, point lights with a radius</li>
+            <li>Sun lamps with an angular diameter</li>
+            <li>HDRI environments with importance sampling</li>
+            <li>Emissive geometry with a light BVH</li>
+            <li>Physically correct units, matched against Cycles</li>
+          </ul>
+        </div>
+        <div class="feature-col">
+          <h4>Output &amp; speed</h4>
+          <ul class="ticks">
+            <li>Linear EXR with AOVs: albedo, normal, depth, position, AO</li>
+            <li>Tone mapping: ACES, Reinhard, filmic and Standard</li>
+            <li>Denoiser split into diffuse and specular</li>
+            <li>Adaptive sampling and firefly clamping</li>
+            <li>Depth of field and motion-free stills</li>
+            <li>Runs on integrated graphics and on CPU</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="gallery">
+    <div class="wrap">
+      <h2>Render gallery</h2>
+      <p class="section-lede">Every image below was rendered with DeluxeCore from a Blender scene shipped in the repository. No compositing, no outside renders.</p>
+      <div class="gallery" id="galleryGrid">
+        <figure class="shot"><a href="assets/img/gallery/vidrio.jpg" data-full><img src="assets/img/gallery/vidrio.jpg" alt="Coloured glass spheres with refraction and dispersion" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Glass — refraction, absorption and dispersion</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/metales.jpg" data-full><img src="assets/img/gallery/metales.jpg" alt="Row of chrome, gold and silver spheres under an area light" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Metals — chrome, gold and silver</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/cornell.jpg" data-full><img src="assets/img/gallery/cornell.jpg" alt="Cornell box with a chrome sphere, rendered in DeluxeCore" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Cornell box — the classic validation scene</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/texturas.jpg" data-full><img src="assets/img/gallery/texturas.jpg" alt="Large sphere with UV-mapped blue and white stripes on a checkered floor" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Textures — UV mapping, base colour and roughness</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/procedural.jpg" data-full><img src="assets/img/gallery/procedural.jpg" alt="Two spheres with procedural Voronoi and noise patterns" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Procedural — Voronoi and noise, no textures on disk</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/calado.jpg" data-full><img src="assets/img/gallery/calado.jpg" alt="White panel with circular holes casting patterned shadows" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Alpha cutout — the holes are alpha, not geometry</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/normal.jpg" data-full><img src="assets/img/gallery/normal.jpg" alt="Sphere with a striped normal map on a sand-like floor" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Normal maps — relief that is not in the mesh</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/instancias.jpg" data-full><img src="assets/img/gallery/instancias.jpg" alt="Field of blue cubes sharing one mesh" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Instancing — one mesh, many transforms</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/luces.jpg" data-full><img src="assets/img/gallery/luces.jpg" alt="Chrome sphere in a closed room lit by several light shapes" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Light types — area, sphere and spot together</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/muchas_luces.jpg" data-full><img src="assets/img/gallery/muchas_luces.jpg" alt="Three spheres lit by dozens of small emitters" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Many lights — light BVH with dozens of emitters</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/sol.jpg" data-full><img src="assets/img/gallery/sol.jpg" alt="Window light falling into a room across a sphere" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Sun lamp — angular diameter and window shadow</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/hdr.jpg" data-full><img src="assets/img/gallery/hdr.jpg" alt="Yellow spheres on a checkered floor with strong highlights" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>HDR — linear values, ACES tone mapping</figcaption></figure>
+      </div>
+      <p class="gallery-note">Twelve of the nineteen validation scenes shipped in the repository. Every image is raw engine output: 256 samples per pixel with the built-in denoiser, no compositing.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Install the add-on.</strong> Drop the DeluxeCore add-on into Blender. It appears as a render engine next to Cycles and EEVEE.</li>
+        <li><strong>Build the scene.</strong> Materials, lights, cameras and modifiers are read through <code>bpy</code>, then written to a compact <code>.btr</code> file: geometry, textures, lights, procedural chains and camera settings.</li>
+        <li><strong>Render.</strong> The engine traces paths on the GPU through Vulkan compute, or on every CPU core, and writes linear EXR plus a denoised PNG.</li>
+      </ol>
+      <pre class="terminal" aria-label="Command line example"><code><span class="c"># export a Blender scene to the native format</span>
+blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
+
+<span class="c"># render: 256 samples, 1280x720, denoised</span>
+./blendtrace_vk scene.btr out.png 256 1280 720</code></pre>
+    </div>
+  </section>
+
+  <section class="section alt" id="requirements">
+    <div class="wrap two-col">
+      <div>
+        <h2>Requirements</h2>
+        <ul class="ticks">
+          <li>Blender 4.x or 5.x for the add-on</li>
+          <li>A Vulkan 1.1 capable GPU, or a CPU with AVX2</li>
+          <li>Windows 10/11 or Linux (x86-64)</li>
+          <li>No CUDA, no OptiX, no external dependencies</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Honest limitations</h2>
+        <ul class="crosses">
+          <li>Not faster than Cycles on production scenes</li>
+          <li>No motion blur or animation cache yet</li>
+          <li>Volumes and hair are not supported</li>
+          <li>Light sampling of emissive geometry needs more work on dense interiors</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Is DeluxeCore a replacement for Cycles?</summary>
+        <p>No. Cycles is a mature production renderer with years of GPU optimisation. DeluxeCore is an independent path tracer built from scratch: it trades those years of tuning for a small, readable codebase you can study, modify and extend. It is not faster than Cycles on production scenes.</p>
+      </details>
+      <details>
+        <summary>Which Blender versions does DeluxeCore support?</summary>
+        <p>DeluxeCore ships with a Python add-on written against the Blender 4.x and 5.x API. It reads materials, lights and geometry through <code>bpy</code>, exports the scene to the <code>.btr</code> format and launches the renderer.</p>
+      </details>
+      <details>
+        <summary>Does DeluxeCore need a dedicated GPU?</summary>
+        <p>No. The Vulkan backend runs on integrated graphics, and there is a multithreaded CPU backend that needs no GPU at all. Scenes with complex lighting render faster with more samples or a discrete GPU, but the engine boots and renders on modest hardware.</p>
+      </details>
+      <details>
+        <summary>What can DeluxeCore render?</summary>
+        <p>Physically based materials including dielectrics, glass with dispersion, metals with anisotropy, subsurface scattering, normal maps, alpha cutout, procedural textures, area, spot, point and sun lights, HDRI environments, depth of field, AOVs, linear EXR and denoised PNG output.</p>
+      </details>
+      <details>
+        <summary>Is the source code available?</summary>
+        <p>Yes, the full C++17 and GLSL source is public on <a href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">GitHub</a>. The renderer has no external libraries: PNG and EXR writers, the BVH, the denoiser and the stochastic samplers are all part of the repository.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Render something with it</h2>
+      <p>The source, the Blender add-on and the validation scenes are in the repository.</p>
+      <a class="btn btn-primary" href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">Open the repository</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>DeluxeCore — a path tracer for Blender. Built with C++17 and Vulkan.</p>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close image">&times;</button>
+  <img alt="">
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
