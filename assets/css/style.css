@@ -124,3 +124,7 @@ details p{margin:0 0 18px;color:var(--muted)}
 }
 
 .gallery-note{margin:22px 0 0;color:var(--muted);font-size:.9rem;max-width:70ch}
+
+/* [hidden] debe ganar: nuestras reglas de display lo pisaban y la capa del
+   lightbox quedaba siempre encima, oscureciendo toda la pagina. */
+.lightbox[hidden]{display:none}
