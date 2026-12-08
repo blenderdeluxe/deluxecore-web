@@ -161,6 +161,7 @@
       <a href="#features">Features</a>
       <a href="#gallery">Gallery</a>
       <a href="#how">How it works</a>
+      <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-sm" href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">GitHub</a>
     </nav>
@@ -177,6 +178,7 @@
       <p class="lede">A render engine written from scratch in C++17 and Vulkan: unbiased path tracing, real area lights, glass with dispersion, HDRI lighting and a denoiser — driven from Blender with one click.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">Get DeluxeCore</a>
+        <a class="btn btn-ghost" href="https://raw.githubusercontent.com/blenderdeluxe/deluxecore/master/tools/blendtrace_addon.py" rel="noopener" download>Download the Blender add-on</a>
         <a class="btn btn-ghost" href="#gallery">See the renders</a>
       </div>
       <ul class="hero-stats">
@@ -237,7 +239,10 @@
           <ul class="ticks">
             <li>Linear EXR with AOVs: albedo, normal, depth, position, AO</li>
             <li>Tone mapping: ACES, Reinhard, filmic and Standard</li>
-            <li>Denoiser split into diffuse and specular</li>
+            <li>Denoiser with a separate variance per lobe (diffuse / specular)</li>
+            <li>Roughness-guided specular filtering: polished glass keeps its reflections</li>
+            <li>Raw and denoised PNG from a single render for A/B comparison</li>
+            <li>Emission pass for bloom in post-production</li>
             <li>Adaptive sampling and firefly clamping</li>
             <li>Depth of field and motion-free stills</li>
             <li>Runs on integrated graphics and on CPU</li>
@@ -255,6 +260,7 @@
         <figure class="shot"><a href="assets/img/gallery/vidrio.jpg" data-full><img src="assets/img/gallery/vidrio.jpg" alt="Coloured glass spheres with refraction and dispersion" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Glass — refraction, absorption and dispersion</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/metales.jpg" data-full><img src="assets/img/gallery/metales.jpg" alt="Row of chrome, gold and silver spheres under an area light" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Metals — chrome, gold and silver</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/cornell.jpg" data-full><img src="assets/img/gallery/cornell.jpg" alt="Cornell box with a chrome sphere, rendered in DeluxeCore" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Cornell box — the classic validation scene</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/interior.jpg" data-full><img src="assets/img/gallery/interior.jpg" alt="Interior room with painted wallpaper lit by area lights" width="1200" height="675" loading="lazy" decoding="async"></a><figcaption>Interior — wallpaper texture and 25 area lights</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/texturas.jpg" data-full><img src="assets/img/gallery/texturas.jpg" alt="Large sphere with UV-mapped blue and white stripes on a checkered floor" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Textures — UV mapping, base colour and roughness</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/procedural.jpg" data-full><img src="assets/img/gallery/procedural.jpg" alt="Two spheres with procedural Voronoi and noise patterns" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Procedural — Voronoi and noise, no textures on disk</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/calado.jpg" data-full><img src="assets/img/gallery/calado.jpg" alt="White panel with circular holes casting patterned shadows" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Alpha cutout — the holes are alpha, not geometry</figcaption></figure>
@@ -265,7 +271,7 @@
         <figure class="shot"><a href="assets/img/gallery/sol.jpg" data-full><img src="assets/img/gallery/sol.jpg" alt="Window light falling into a room across a sphere" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Sun lamp — angular diameter and window shadow</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/hdr.jpg" data-full><img src="assets/img/gallery/hdr.jpg" alt="Yellow spheres on a checkered floor with strong highlights" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>HDR — linear values, ACES tone mapping</figcaption></figure>
       </div>
-      <p class="gallery-note">Twelve of the nineteen validation scenes shipped in the repository. Every image is raw engine output: 256 samples per pixel with the built-in denoiser, no compositing.</p>
+      <p class="gallery-note">Thirteen of the nineteen validation scenes shipped in the repository. Every image is raw engine output, 128 to 256 samples per pixel with the built-in denoiser, no compositing.</p>
     </div>
   </section>
 
@@ -285,7 +291,44 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
     </div>
   </section>
 
-  <section class="section alt" id="requirements">
+  <section class="section alt" id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="section-lede">The Blender add-on is a single Python file. Drop it into Blender and DeluxeCore appears as a render engine next to Cycles and EEVEE.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Blender add-on</h3>
+          <p><code>blendtrace_addon.py</code> — v1.2.0, Blender 4.x and 5.x. Registers the engine, exposes samples, denoise and film transparent, and returns the rendered passes (including <code>Emit</code>) to Blender.</p>
+          <p><a class="btn btn-primary" href="https://raw.githubusercontent.com/blenderdeluxe/deluxecore/master/tools/blendtrace_addon.py" rel="noopener" download>Download blendtrace_addon.py</a></p>
+        </article>
+        <article class="card">
+          <h3>Engine and scenes</h3>
+          <p>C++17 and GLSL source, the validation scenes and the build scripts. Clone or download the repository; the Windows build lives in <code>dist/</code>.</p>
+          <p><a class="btn btn-ghost" href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">Open the repository</a></p>
+        </article>
+      </div>
+
+      <h3 class="sub">Install the add-on</h3>
+      <ol class="steps">
+        <li><strong>Edit &gt; Preferences &gt; Add-ons &gt; Install from Disk</strong> and pick <code>blendtrace_addon.py</code>.</li>
+        <li><strong>Set the two paths</strong> in the add-on preferences: the engine binary (<code>blendtrace_vk</code> on Linux, <code>blendtrace.exe</code> on Windows) and <code>tools/exportar_btr.py</code>.</li>
+        <li><strong>Choose BlendTrace</strong> as the render engine in Properties &gt; Render and press F12.</li>
+      </ol>
+
+      <h3 class="sub">Latest engine changes (December 2026)</h3>
+      <ul class="ticks">
+        <li>Denoiser filters diffuse and specular with their own measured variance: a noisy reflection no longer blurs the wall behind it.</li>
+        <li>Specular pass guided by the roughness of the first hit — mirrors and polished glass (roughness ≤ 0.05) are not filtered at all, rough glass is.</li>
+        <li>Configurable luminance floor (<code>BTR_DENOISE_PISO</code>, 0.005) instead of a fixed 0.02 that flattened interior detail.</li>
+        <li>Adaptive sampling preserves the measured variance instead of collapsing it, removing patches next to converged pixels.</li>
+        <li>One render writes the denoised and the raw PNG with the same exposure, plus the emission pass on demand.</li>
+        <li>Writing an EXR turns the in-engine bloom off: the halo is composited in post from the <code>emission</code> layer.</li>
+        <li>The add-on returns the image the right way up (Blender's render buffer is bottom-up) and honours film transparent.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="requirements">
     <div class="wrap two-col">
       <div>
         <h2>Requirements</h2>
@@ -303,6 +346,8 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
           <li>No motion blur or animation cache yet</li>
           <li>Volumes and hair are not supported</li>
           <li>Light sampling of emissive geometry needs more work on dense interiors</li>
+          <li>Materials must connect a Principled BSDF directly to the Material Output: Mix Shader, Glass BSDF and node groups are not compiled yet (the exporter reports an error instead of exporting something wrong)</li>
+          <li>Procedural graphs are limited to the built-in TexCoord → Mapping → Noise → ColorRamp → Mix chain; other procedural nodes are baked to textures on the CPU</li>
         </ul>
       </div>
     </div>
