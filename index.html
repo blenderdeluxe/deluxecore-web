@@ -377,6 +377,7 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
             <li>Mapping: scale and offset per material, mip gradients included</li>
             <li>Noise, with the same Perlin and fBm as Blender</li>
             <li>Checker, Wave (bands and rings), Voronoi (F1), Brick, Gradient (linear, quadratic, easing, diagonal, radial, spherical)</li>
+            <li>Noise multifractal and ridged (what Musgrave became in Blender 4.1+), approximated with its Dimension</li>
             <li>Math (24 operations plus clamp), Vector Math, Map Range, Clamp, Separate and Combine XYZ</li>
             <li>Mix color with Multiply, Add, Screen, Overlay, Difference, Darken and Lighten; Hue/Saturation, Invert, Bright/Contrast and Gamma</li>
             <li>New Geometry: Position, Normal and Incoming</li>
@@ -389,7 +390,7 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
         <article class="card">
           <h3>Baked with Cycles</h3>
           <ul class="ticks">
-            <li>Musgrave, and a Brick without the width/row-height controls</li>
+            <li>A Brick without the width/row-height controls</li>
             <li>Bump, and any chain feeding something other than Base Color</li>
             <li>Graphs bigger than 16 registers</li>
           </ul>
