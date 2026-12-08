@@ -160,6 +160,7 @@
     <nav aria-label="Main">
       <a href="#features">Features</a>
       <a href="#gallery">Gallery</a>
+      <a href="#nodes">Nodes</a>
       <a href="#how">How it works</a>
       <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
@@ -355,8 +356,50 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
           <li>Volumes and hair are not supported</li>
           <li>Light sampling of emissive geometry needs more work on dense interiors</li>
           <li>Materials: Principled, Glass, Emission, Diffuse, Glossy, Transparent, Mix/Add Shader and Node Groups are translated; a Mix between two opaque surfaces is averaged in its parameters, an intermediate constant transparency exports opaque, and there is one UV transform (Mapping) per material</li>
-          <li>Procedural graphs are limited to the built-in TexCoord → Mapping → Noise → ColorRamp → Mix chain; other procedural nodes are baked to textures on the CPU</li>
+          <li>Procedural graphs are limited to the built-in TexCoord → Mapping → Noise → ColorRamp → Mix chain; other procedural nodes are baked to textures on the CPU. See <a href="#nodes">the node list</a></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="nodes">
+    <div class="wrap">
+      <h2>Which Blender nodes the engine understands</h2>
+      <p class="section-lede">Three tiers, in plain terms. The first list is evaluated per hit on the GPU. The second is baked into a texture once, at export time. The third is not implemented yet.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Evaluated on the GPU</h3>
+          <ul class="ticks">
+            <li>Principled, Glass, Emission, Diffuse, Glossy and Transparent</li>
+            <li>Mix Shader and Add Shader, flattened; a Mix with Transparent becomes opacity or alpha cutout</li>
+            <li>Node Groups, opened by their Surface output</li>
+            <li>Texture Coordinate: UV, Object and Generated, per object</li>
+            <li>Mapping: scale and offset per material, mip gradients included</li>
+            <li>Noise, with the same Perlin and fBm as Blender</li>
+            <li>ColorRamp: Constant, Linear, Ease, B-Spline, Cardinal, with RGB/HSV/HSL and Near/Far/CW/CCW</li>
+            <li>Normal Map with its Strength</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Baked with Cycles</h3>
+          <ul class="ticks">
+            <li>Voronoi, Wave, Musgrave, Checker, Brick and Gradient</li>
+            <li>Math, Vector Math, Map Range, Clamp, Invert, Hue/Saturation, Gamma and Separate/Combine</li>
+            <li>Bump, and any long chain feeding something other than Base Color</li>
+          </ul>
+          <small>Baking keeps the shape of the pattern but freezes it at the export resolution, so it loses detail that depends on the view. A node VM that runs these on the GPU is the next big step.</small>
+        </article>
+        <article class="card">
+          <h3>Not there yet</h3>
+          <ul class="crosses">
+            <li>A Mix between two opaque surfaces: its parameters are averaged</li>
+            <li>One UV transform per material</li>
+            <li>Subsurface scattering is an approximation, not a random walk</li>
+            <li>No MIS for emissive meshes: polished metal reflecting a small panel keeps grain</li>
+            <li>No TLAS: instances are expanded when the scene loads</li>
+            <li>Motion vectors cover the camera only</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
