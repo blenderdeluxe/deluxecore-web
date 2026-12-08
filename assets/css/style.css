@@ -23,8 +23,14 @@ a:hover{text-decoration:underline}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:.2px;color:var(--txt)}
 .brand:hover{text-decoration:none;color:#fff}
 .brand-mark{flex:0 0 auto}
-.site-header nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.site-header nav a{color:var(--muted);padding:11px 12px;border-radius:8px;font-size:.94rem}
+.site-header nav{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.site-header nav::-webkit-scrollbar{display:none}
+.site-header nav a{color:var(--muted);padding:11px 12px;border-radius:8px;font-size:.94rem;white-space:nowrap}
+@media (max-width:860px){
+  .header-inner{gap:10px}
+  .site-header nav a{padding:10px 8px;font-size:.9rem}
+  .site-header nav a.btn{padding:10px 14px}
+}
 .site-header nav a:hover{color:var(--txt);background:var(--panel);text-decoration:none}
 
 /* buttons */
