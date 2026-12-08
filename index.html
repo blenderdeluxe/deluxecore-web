@@ -376,18 +376,23 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
             <li>Texture Coordinate: UV, Object and Generated, per object</li>
             <li>Mapping: scale and offset per material, mip gradients included</li>
             <li>Noise, with the same Perlin and fBm as Blender</li>
+            <li>Checker, Wave (bands and rings), Voronoi (F1) and Gradient (linear, quadratic, easing, diagonal, radial, spherical)</li>
+            <li>Math (24 operations plus clamp), Vector Math, Map Range, Clamp, Separate and Combine XYZ</li>
+            <li>Mix color with Multiply, Add, Screen, Overlay, Difference, Darken and Lighten; Hue/Saturation and Invert</li>
+            <li>New Geometry: Position, Normal and Incoming</li>
             <li>ColorRamp: Constant, Linear, Ease, B-Spline, Cardinal, with RGB/HSV/HSL and Near/Far/CW/CCW</li>
             <li>Normal Map with its Strength</li>
+            <li>A node bytecode runs per hit, in the same buffers: no extra binding, so it still fits an integrated GPU</li>
           </ul>
         </article>
         <article class="card">
           <h3>Baked with Cycles</h3>
           <ul class="ticks">
-            <li>Voronoi, Wave, Musgrave, Checker, Brick and Gradient</li>
-            <li>Math, Vector Math, Map Range, Clamp, Invert, Hue/Saturation, Gamma and Separate/Combine</li>
-            <li>Bump, and any long chain feeding something other than Base Color</li>
+            <li>Musgrave, Brick and Gamma</li>
+            <li>Bump, and any chain feeding something other than Base Color</li>
+            <li>Graphs bigger than 16 registers</li>
           </ul>
-          <small>Baking keeps the shape of the pattern but freezes it at the export resolution, so it loses detail that depends on the view. A node VM that runs these on the GPU is the next big step.</small>
+          <small>Baking keeps the shape of the pattern but freezes it at the export resolution, so it loses detail that depends on the view. Everything in the first list runs from a compiled node bytecode instead.</small>
         </article>
         <article class="card">
           <h3>Not there yet</h3>
