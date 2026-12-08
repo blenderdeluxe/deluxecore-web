@@ -324,6 +324,7 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
         <li>Adaptive sampling preserves the measured variance instead of collapsing it, removing patches next to converged pixels.</li>
         <li>Glass, Emission, Diffuse, Glossy, Transparent, Mix/Add Shader and Node Groups are translated to the engine's material instead of being rejected.</li>
         <li>ColorRamp now supports every Blender mode (Constant, Linear, Ease, B-Spline, Cardinal) and RGB/HSV/HSL with Near/Far/CW/CCW hue interpolation.</li>
+        <li>Normal Map keeps Blender's Strength: the tangent-space XY is scaled and renormalised, so 0 gives a flat surface and 1 the full relief.</li>
         <li>A Mapping node before a texture becomes a per-material UV transform that runs on the GPU (mip gradients included); a Mix Shader with a texture in Fac becomes alpha cutout.</li>
         <li>Area lights seen by the camera are intersected analytically and land in the emission pass, so the bloom of the lamp itself can be made in post.</li>
         <li>The G-buffer sees through smooth glass, so the denoiser no longer erases refracted edges.</li>
