@@ -366,6 +366,7 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
     <div class="wrap">
       <h2>Which Blender nodes the engine understands</h2>
       <p class="section-lede">Three tiers, in plain terms. The first list is evaluated per hit on the GPU. The second is baked into a texture once, at export time. The third is not implemented yet.</p>
+      <p class="section-lede">Area and disk lights are not geometry, so the camera used to pass through them: the emission pass came out black where a lamp was. They are now intersected analytically, with a shadow ray, so bloom has a source to glow.</p>
       <div class="cards">
         <article class="card">
           <h3>Evaluated on the GPU</h3>
