@@ -64,7 +64,7 @@
         "Subsurface scattering and wax",
         "Metals with anisotropy and coating",
         "Normal maps, alpha cutout and procedural materials",
-        "AOVs (albedo, normal, depth, position, AO)",
+        "AOVs (albedo, normal, depth, position, AO) and Cryptomatte",
         "Linear EXR and PNG output",
         "Denoiser for diffuse and specular",
         "Adaptive sampling"
@@ -244,6 +244,7 @@
             <li>Roughness-guided specular filtering: polished glass keeps its reflections</li>
             <li>Raw and denoised PNG from a single render for A/B comparison</li>
             <li>Emission pass for bloom in post-production</li>
+            <li>Cryptomatte: CryptoObject and CryptoMaterial as separate passes, with the manifest and hash metadata Blender's node expects</li>
             <li>Adaptive sampling and firefly clamping</li>
             <li>Depth of field and motion-free stills</li>
             <li>Runs on integrated graphics and on CPU</li>
@@ -300,7 +301,7 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
       <div class="cards">
         <article class="card">
           <h3>Blender add-on</h3>
-          <p><code>blendtrace_addon.py</code> — v1.5.0, Blender 4.x and 5.x. Finds the engine and the exporter on its own, registers the render engine, exposes samples, denoise and film transparent, returns only the passes you tick in View Layer &rsaquo; Passes (the EXR is written with those channels and no others), and adds a <strong>Convert materials</strong> button that rewrites Glass, Emission, Mix Shader with Transparent and Node Groups into a single Principled with the same values, and notes that procedural base color now runs on the GPU instead of being baked.</p>
+          <p><code>blendtrace_addon.py</code> — v1.6.0, Blender 4.x and 5.x. Finds the engine and the exporter on its own, registers the render engine, exposes samples, denoise and film transparent, returns only the passes you tick in View Layer &rsaquo; Passes (the EXR is written with those channels and no others), and adds a <strong>Convert materials</strong> button that rewrites Glass, Emission, Mix Shader with Transparent and Node Groups into a single Principled with the same values, and notes that procedural base color now runs on the GPU instead of being baked.</p>
           <p><a class="btn btn-primary" href="https://raw.githubusercontent.com/blenderdeluxe/deluxecore/master/tools/blendtrace_addon.py" rel="noopener" download>Download blendtrace_addon.py</a></p>
         </article>
         <article class="card">
