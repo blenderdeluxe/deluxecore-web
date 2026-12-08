@@ -261,6 +261,7 @@
         <figure class="shot"><a href="assets/img/gallery/metales.jpg" data-full><img src="assets/img/gallery/metales.jpg" alt="Row of chrome, gold and silver spheres under an area light" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Metals — chrome, gold and silver</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/cornell.jpg" data-full><img src="assets/img/gallery/cornell.jpg" alt="Cornell box with a chrome sphere, rendered in DeluxeCore" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Cornell box — the classic validation scene</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/interior.jpg" data-full><img src="assets/img/gallery/interior.jpg" alt="Interior room with painted wallpaper lit by area lights" width="1200" height="675" loading="lazy" decoding="async"></a><figcaption>Interior — wallpaper texture and 25 area lights</figcaption></figure>
+        <figure class="shot"><a href="assets/img/gallery/materiales.jpg" data-full><img src="assets/img/gallery/materiales.jpg" alt="Four spheres: glass, emission, mixed shader and a node group, on a checkered floor" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Shaders — Glass, Emission, Mix Shader, Node Group and a Mapping on UV</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/texturas.jpg" data-full><img src="assets/img/gallery/texturas.jpg" alt="Large sphere with UV-mapped blue and white stripes on a checkered floor" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Textures — UV mapping, base colour and roughness</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/procedural.jpg" data-full><img src="assets/img/gallery/procedural.jpg" alt="Two spheres with procedural Voronoi and noise patterns" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Procedural — Voronoi and noise, no textures on disk</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/calado.jpg" data-full><img src="assets/img/gallery/calado.jpg" alt="White panel with circular holes casting patterned shadows" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Alpha cutout — the holes are alpha, not geometry</figcaption></figure>
@@ -271,7 +272,7 @@
         <figure class="shot"><a href="assets/img/gallery/sol.jpg" data-full><img src="assets/img/gallery/sol.jpg" alt="Window light falling into a room across a sphere" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Sun lamp — angular diameter and window shadow</figcaption></figure>
         <figure class="shot"><a href="assets/img/gallery/hdr.jpg" data-full><img src="assets/img/gallery/hdr.jpg" alt="Yellow spheres on a checkered floor with strong highlights" width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>HDR — linear values, ACES tone mapping</figcaption></figure>
       </div>
-      <p class="gallery-note">Thirteen of the nineteen validation scenes shipped in the repository. Every image is raw engine output, 128 to 256 samples per pixel with the built-in denoiser, no compositing.</p>
+      <p class="gallery-note">Fourteen of the nineteen validation scenes shipped in the repository. Every image is raw engine output, 128 to 256 samples per pixel with the built-in denoiser, no compositing.</p>
     </div>
   </section>
 
@@ -321,6 +322,10 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
         <li>Specular pass guided by the roughness of the first hit — mirrors and polished glass (roughness ≤ 0.05) are not filtered at all, rough glass is.</li>
         <li>Configurable luminance floor (<code>BTR_DENOISE_PISO</code>, 0.005) instead of a fixed 0.02 that flattened interior detail.</li>
         <li>Adaptive sampling preserves the measured variance instead of collapsing it, removing patches next to converged pixels.</li>
+        <li>Glass, Emission, Diffuse, Glossy, Transparent, Mix/Add Shader and Node Groups are translated to the engine's material instead of being rejected.</li>
+        <li>A Mapping node before a texture becomes a per-material UV transform that runs on the GPU (mip gradients included); a Mix Shader with a texture in Fac becomes alpha cutout.</li>
+        <li>Area lights seen by the camera are intersected analytically and land in the emission pass, so the bloom of the lamp itself can be made in post.</li>
+        <li>The G-buffer sees through smooth glass, so the denoiser no longer erases refracted edges.</li>
         <li>One render writes the denoised and the raw PNG with the same exposure, plus the emission pass on demand.</li>
         <li>Writing an EXR turns the in-engine bloom off: the halo is composited in post from the <code>emission</code> layer.</li>
         <li>The add-on returns the image the right way up (Blender's render buffer is bottom-up) and honours film transparent.</li>
@@ -346,7 +351,7 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
           <li>No motion blur or animation cache yet</li>
           <li>Volumes and hair are not supported</li>
           <li>Light sampling of emissive geometry needs more work on dense interiors</li>
-          <li>Materials must connect a Principled BSDF directly to the Material Output: Mix Shader, Glass BSDF and node groups are not compiled yet (the exporter reports an error instead of exporting something wrong)</li>
+          <li>Materials: Principled, Glass, Emission, Diffuse, Glossy, Transparent, Mix/Add Shader and Node Groups are translated; a Mix between two opaque surfaces is averaged in its parameters, an intermediate constant transparency exports opaque, and there is one UV transform (Mapping) per material</li>
           <li>Procedural graphs are limited to the built-in TexCoord → Mapping → Noise → ColorRamp → Mix chain; other procedural nodes are baked to textures on the CPU</li>
         </ul>
       </div>
