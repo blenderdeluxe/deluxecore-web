@@ -71,10 +71,29 @@
           <div><dt><code>BTRI n</code></dt><dd>scene format identifier</dd></div>
           <div><dt>Current</dt><dd>1.9 · BTRI 17</dd></div>
         </dl>
-        <p class="spec-foot">A numbered release marks a milestone that was rendered, compared and signed off. A snapshot is simply the state of <code>master</code> that day: it can add features, change the <code>.btr</code> format and introduce regressions. The Blender add-on carries its own number (1.7.1) because it is distributed as a single file and can be updated on its own.</p>
+        <p class="spec-foot">A numbered release marks a milestone that was rendered, compared and signed off. A snapshot is simply the state of <code>master</code> that day: it can add features, change the <code>.btr</code> format and introduce regressions. The Blender add-on carries its own number (1.7.2) because it is distributed as a single file and can be updated on its own.</p>
       </aside>
 
       <div class="cl-list">
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">dev-2026.12.09</span>
+            <time datetime="2026-12-09">9 December 2026</time>
+            <span class="badge dev">add-on 1.7.2</span>
+          </div>
+          <div>
+            <h2>Add-on only: native panels, sample counter and material panel</h2>
+            <ul>
+              <li><strong>The engine now shows up as DeluxeCore</strong> in the render-engine selector and in the add-on list. The internal id stays <code>BLENDTRACE</code> so scenes saved with the old name keep rendering.</li>
+              <li><strong>Output Properties is no longer empty</strong> — resolution, frame range, output path, file format and colour management were hidden because Blender's native panels only list EEVEE, Workbench and Cycles. The add-on now adds its engine id to those panels at registration.</li>
+              <li><strong>All the View Layer passes appear</strong>, not just Cryptomatte: depth, normal, position, vector, diffuse and specular colour, emission, environment, shadow, ambient occlusion and transparent. The panel names changed in 5.x (<code>VIEWLAYER_PT_eevee_layer_passes_*</code>), so they are discovered by pattern instead of a fixed list.</li>
+              <li><strong>The status bar reports samples, not passes</strong>: a 64-sample render used to read <code>muestra 16/16</code> (16 passes of 4 samples). It now reads <code>muestra 64/64</code>.</li>
+              <li><strong>Material properties panel</strong> — shows which surface the active material uses (Principled, Glass, Emission, Mix Shader), with <em>Create DeluxeCore material</em> and <em>Convert materials</em>. DeluxeCore reads Blender's own shader nodes; there is no proprietary shader node.</li>
+            </ul>
+            <p class="cl-note">Verified on Blender 5.3.0 and 5.2.1: nine engine passes registered, EXR with <code>ao.R</code>, <code>emission.RGB</code>, <code>normal.XYZ</code> and <code>depth.Z</code>, and the material operator assigning the new material to the active object.</p>
+          </div>
+        </article>
 
         <article class="release">
           <div class="release-meta">
@@ -90,7 +109,7 @@
               <li><strong>Procedural node VM</strong> — a bytecode program runs per hit with no extra binding: Checker, Math (24 operations), Vector Math, Map Range, Clamp, Separate/Combine XYZ, Mix colour, Hue/Saturation, Invert, Gradient, Wave, Voronoi, Brick, Bright/Contrast, Gamma, multifractal and ridged Noise, and Bump as a third program over the tangent frame. Bump correlates 0.992 with Cycles on high-frequency detail; noise-driven roughness matches the baked version at 0.997.</li>
               <li><strong>Dynamic passes</strong> — the add-on registers only the passes ticked in the View Layer and sends their list to the engine: the EXR writes those channels and no others (76 → 48 channels in the test). Without the list the engine keeps its 12 defaults.</li>
               <li><strong>Object and Generated coordinates per object</strong> — each triangle carries its instance index and the engine keeps a world-to-object matrix plus a local bounding box in the existing SSBO.</li>
-              <li><strong>Add-on 1.5.0, 1.6.0, 1.6.1, 1.7.0, 1.7.1</strong> — dynamic passes; Cryptomatte checkboxes mapped to the View Layer; the native pass panels exposed so they are not invisible with the engine selected; bounces and indirect clamp moved into the panel with a progress bar read from <code>pasada k/N</code>; the status bar now shows <code>BlendTrace: sample k/N</code>.</li>
+              <li><strong>Add-on 1.5.0, 1.6.0, 1.6.1, 1.7.0, 1.7.2</strong> — dynamic passes; Cryptomatte checkboxes mapped to the View Layer; the native pass panels exposed so they are not invisible with the engine selected; bounces and indirect clamp moved into the panel with a progress bar read from <code>pasada k/N</code>; the status bar now shows <code>BlendTrace: sample k/N</code>.</li>
               <li><strong>Correctness fixes</strong> — emissive triangles and the environment no longer fall into the directional-light branch inside a participating medium; the Cryptomatte layers were upright in add-on mode; the scene name tables are read from BTRI <code>G</code> upward; the startup check warns when a GPU reports fewer than 14 storage buffers or 8 samplers per stage.</li>
               <li><strong>Instrumentation</strong> — per-path MIS instrumentation, plus <code>BTR_SEED</code> for reproducible comparisons and <code>BTR_DEVICE</code> to pick a Vulkan device.</li>
             </ul>
@@ -417,7 +436,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
-      <span>Build 1.9 · add-on 1.7.1 · scene format BTRI 17</span>
+      <span>Build 1.9 · add-on 1.7.2 · scene format BTRI 17</span>
       <span><a href="index.html">Back to DeluxeCore</a></span>
     </div>
   </div>

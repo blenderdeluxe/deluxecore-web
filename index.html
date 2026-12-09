@@ -211,7 +211,7 @@
     <div class="wrap">
       <ul>
         <li><span class="k">Engine build</span><span class="v">1.9 <small>· +29 commits since</small></span></li>
-        <li><span class="k">Blender add-on</span><span class="v">1.7.1</span></li>
+        <li><span class="k">Blender add-on</span><span class="v">1.7.2</span></li>
         <li><span class="k">Scene format</span><span class="v">BTRI 17</span></li>
         <li><span class="k">Validation scenes</span><span class="v">19</span></li>
       </ul>
@@ -260,7 +260,7 @@
             <div><dt>Latest numbered release</dt><dd>1.9</dd></div>
             <div><dt>Release date</dt><dd>4 Dec 2026</dd></div>
             <div><dt>Development build</dt><dd>dev-2026.12.08</dd></div>
-            <div><dt>Blender add-on</dt><dd>1.7.1</dd></div>
+            <div><dt>Blender add-on</dt><dd>1.7.2</dd></div>
             <div><dt>Scene format</dt><dd>BTRI 17</dd></div>
             <div><dt>Backends</dt><dd>Vulkan · CPU</dd></div>
             <div><dt>Dependencies</dt><dd>Vulkan · OpenEXR · zlib</dd></div>
@@ -278,10 +278,27 @@
       <div class="section-head">
         <p class="kicker">Changelog</p>
         <h2>What changed recently</h2>
-        <p class="section-lede">The last three builds, with the changes that matter for anyone rendering with it. The full history — every release and every development snapshot since 0.1 — is on the changelog page.</p>
+        <p class="section-lede">The last four builds, with the changes that matter for anyone rendering with it. The full history — every release and every development snapshot since 0.1 — is on the changelog page.</p>
       </div>
 
       <div class="cl-list">
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">dev-2026.12.09</span>
+            <time datetime="2026-12-09">9 December 2026</time>
+            <span class="badge dev">add-on 1.7.2</span>
+          </div>
+          <div>
+            <h3>Add-on 1.7.2: the panels Blender was hiding</h3>
+            <ul>
+              <li>The engine is listed as <strong>DeluxeCore</strong> everywhere, including the render-engine selector.</li>
+              <li><strong>Output Properties</strong> shows resolution, frame range, output path and file format again, and every <strong>View Layer pass</strong> is selectable — not only Cryptomatte.</li>
+              <li>The status bar counts <strong>samples</strong> instead of passes: <code>muestra 64/64</code>, not <code>16/16</code>.</li>
+              <li>New material panel with <em>Create DeluxeCore material</em> and a compatibility check.</li>
+            </ul>
+          </div>
+        </article>
+
         <article class="release">
           <div class="release-meta">
             <span class="ver">dev-2026.12.08</span>
@@ -457,7 +474,7 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
       </div>
       <div class="cards">
         <article class="card">
-          <h3>Blender add-on · 1.7.1</h3>
+          <h3>Blender add-on · 1.7.2</h3>
           <p><code>blendtrace_addon.py</code>, Blender 4.x and 5.x. Finds the engine and the exporter on its own, registers the render engine, exposes samples, bounces, denoise and film transparent, returns only the passes you tick in View Layer › Passes, and adds a <strong>Convert materials</strong> button.</p>
           <p><a class="btn btn-primary" href="https://raw.githubusercontent.com/blenderdeluxe/deluxecore/master/tools/blendtrace_addon.py" rel="noopener" download>Download the add-on</a></p>
         </article>
@@ -637,7 +654,7 @@ blender -b scene.blend --python tools/exportar_btr.py -- scene.btr
       </div>
     </div>
     <div class="footer-bottom">
-      <span>Build 1.9 · add-on 1.7.1 · scene format BTRI 17</span>
+      <span>Build 1.9 · add-on 1.7.2 · scene format BTRI 17</span>
       <span>Updated 9 December 2026</span>
     </div>
   </div>
