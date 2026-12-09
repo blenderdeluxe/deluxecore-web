@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — DeluxeCore</title>
+<meta name="description" content="Every DeluxeCore release and development build, from 0.1 to 1.9 and the current snapshots, with dates, measured changes and known issues.">
+<link rel="canonical" href="https://blenderdeluxe.github.io/deluxecore-web/changelog.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0d10">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DeluxeCore">
+<meta property="og:title" content="Changelog — DeluxeCore">
+<meta property="og:description" content="Every release and development build of DeluxeCore, with dates, measured changes and known issues.">
+<meta property="og:url" content="https://blenderdeluxe.github.io/deluxecore-web/changelog.html">
+<meta property="og:image" content="https://blenderdeluxe.github.io/deluxecore-web/assets/img/og/deluxecore-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/InterVariable.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="DeluxeCore home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#ff6a2b"/>
+        </linearGradient></defs>
+        <path d="M16 2 L29 9.5 V22.5 L16 30 L3 22.5 V9.5 Z" fill="none" stroke="url(#g)" stroke-width="2"/>
+        <circle cx="16" cy="16" r="4.5" fill="url(#g)"/>
+      </svg>
+      <span>DeluxeCore</span>
+      <span class="build">v1.9 · dev</span>
+    </a>
+    <nav aria-label="Main" id="nav">
+      <a href="index.html#status">Status</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#features" data-opt>Features</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+      <a href="index.html#download">Download</a>
+      <a href="index.html#faq" data-opt>FAQ</a>
+      <a class="btn btn-sm btn-ghost" href="https://github.com/blenderdeluxe/deluxecore" rel="noopener">GitHub</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+      <span class="bars" aria-hidden="true"></span> Menu
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-top:64px">
+    <div class="wrap">
+      <p class="kicker">Changelog</p>
+      <h1 style="font-size:clamp(2.2rem,4.4vw,3.2rem);margin-bottom:14px">Every build, in order</h1>
+      <p class="section-lede" style="margin-bottom:34px">DeluxeCore is in active development: between numbered releases the engine changes every day. This page records the numbered releases and the development snapshots, newest first, taken from the public commit history. Where a change was measured, the number is the measurement.</p>
+
+      <aside class="spec" style="margin-bottom:46px">
+        <div class="spec-head">
+          <h3>How versions work</h3>
+          <span class="badge dev">in development</span>
+        </div>
+        <dl>
+          <div><dt><code>MAJOR.MINOR</code></dt><dd>numbered release</dd></div>
+          <div><dt><code>dev-YYYY.MM.DD</code></dt><dd>development snapshot</dd></div>
+          <div><dt><code>BTRI n</code></dt><dd>scene format identifier</dd></div>
+          <div><dt>Current</dt><dd>1.9 · BTRI 17</dd></div>
+        </dl>
+        <p class="spec-foot">A numbered release marks a milestone that was rendered, compared and signed off. A snapshot is simply the state of <code>master</code> that day: it can add features, change the <code>.btr</code> format and introduce regressions. The Blender add-on carries its own number (1.7.1) because it is distributed as a single file and can be updated on its own.</p>
+      </aside>
+
+      <div class="cl-list">
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">dev-2026.12.08</span>
+            <time datetime="2026-12-08">8 December 2026</time>
+            <span class="badge dev">unreleased</span>
+          </div>
+          <div>
+            <h2>Cryptomatte, TLAS/BLAS, node VM and dynamic passes</h2>
+            <ul>
+              <li><strong>Cryptomatte</strong> — MurmurHash3_32 and its float conversion, CryptoObject and CryptoMaterial as separate passes (ranks 0–8), the layers in the EXR with their manifest and <code>cryptomatte/&lt;hex7&gt;/*</code> metadata. Coverage sums to 1.00 per pixel and the hashes were checked against the reference implementation. Adaptive sampling is turned off when Cryptomatte is on, so a pixel that stops early cannot lose ids.</li>
+              <li><strong>Instancing on the GPU (TLAS/BLAS)</strong> — a repeated mesh is uploaded once and each instance stores its matrix; the shader walks TLAS→BLAS and converts the triangle to world space before shading, so normal maps, UV gradients and bump are unchanged. The 200-object test scene went from 256,000 expanded triangles and 168 MB RSS to 1,280 triangles and 77 MB, with identical silhouette vertices. <code>BTR_TLAS_OFF=1</code> restores the old expansion.</li>
+              <li><strong>Procedural node VM</strong> — a bytecode program runs per hit with no extra binding: Checker, Math (24 operations), Vector Math, Map Range, Clamp, Separate/Combine XYZ, Mix colour, Hue/Saturation, Invert, Gradient, Wave, Voronoi, Brick, Bright/Contrast, Gamma, multifractal and ridged Noise, and Bump as a third program over the tangent frame. Bump correlates 0.992 with Cycles on high-frequency detail; noise-driven roughness matches the baked version at 0.997.</li>
+              <li><strong>Dynamic passes</strong> — the add-on registers only the passes ticked in the View Layer and sends their list to the engine: the EXR writes those channels and no others (76 → 48 channels in the test). Without the list the engine keeps its 12 defaults.</li>
+              <li><strong>Object and Generated coordinates per object</strong> — each triangle carries its instance index and the engine keeps a world-to-object matrix plus a local bounding box in the existing SSBO.</li>
+              <li><strong>Add-on 1.5.0, 1.6.0, 1.6.1, 1.7.0, 1.7.1</strong> — dynamic passes; Cryptomatte checkboxes mapped to the View Layer; the native pass panels exposed so they are not invisible with the engine selected; bounces and indirect clamp moved into the panel with a progress bar read from <code>pasada k/N</code>; the status bar now shows <code>BlendTrace: sample k/N</code>.</li>
+              <li><strong>Correctness fixes</strong> — emissive triangles and the environment no longer fall into the directional-light branch inside a participating medium; the Cryptomatte layers were upright in add-on mode; the scene name tables are read from BTRI <code>G</code> upward; the startup check warns when a GPU reports fewer than 14 storage buffers or 8 samplers per stage.</li>
+              <li><strong>Instrumentation</strong> — per-path MIS instrumentation, plus <code>BTR_SEED</code> for reproducible comparisons and <code>BTR_DEVICE</code> to pick a Vulkan device.</li>
+            </ul>
+            <p class="cl-note">Known issues at this build: MIS weighting for emissive meshes still over-counts energy by about 25% in the backroom test; volumes are not exported from Blender; Cryptomatte's picker test in the compositor is still manual.</p>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">dev-2026.12.06</span>
+            <time datetime="2026-12-06">5–6 December 2026</time>
+            <span class="badge dev">unreleased</span>
+          </div>
+          <div>
+            <h2>Light shapes, coat and sheen, depth of field</h2>
+            <ul>
+              <li><strong>Light shapes</strong> — rectangular, disk and elliptical area lights with spread; spot lights with blend; point lights with a radius; sun lamps with an angular diameter. All validated against Cycles.</li>
+              <li><strong>HDRI environments</strong> — equirectangular maps sampled by importance with MIS for the background; the environment CDF moved to 256×128 so a one-degree sun no longer falls inside a single cell.</li>
+              <li><strong>Coat and sheen</strong> — the Principled clear coat as a dielectric layer with its own IOR, roughness and tint, and sheen as a Zeltner 2022 LTC with an embedded 32×32 table. Energy is attenuated as Cycles does it.</li>
+              <li><strong>Thin-lens camera</strong> — aperture and focus distance come from the <code>.blend</code>: rays start on the diaphragm and aim at the focus plane.</li>
+              <li><strong>Alpha cutout</strong> — the texture alpha cuts the material and its shadows, without touching HDR maps.</li>
+              <li><strong>Denoiser</strong> — separate diffuse and specular variance, per-sample variance, roughness guidance in the specular pass, a configurable luminance floor, a depth guide so parallel surfaces are not mixed, and five à-trous levels.</li>
+              <li><strong>Adaptive sampling</strong> (opt-in) and firefly clamping per sample with a configurable limit.</li>
+              <li><strong>MIS instrumentation</strong> — ratios of the two PDFs on the same ray and <code>p_sel</code> checked against <code>pdf_luz_bvh()</code> in the same NEE sampling (1.000).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">dev-2026.12.05</span>
+            <time datetime="2026-12-05">5 December 2026</time>
+            <span class="badge dev">unreleased</span>
+          </div>
+          <div>
+            <h2>GPU denoiser, light BVH, multilayer EXR and the render panel</h2>
+            <ul>
+              <li><strong>GPU denoiser</strong> — the à-trous filter moved to a compute shader with ping-pong buffers; the CPU version stays as a fallback (<code>BTR_DENOISE_CPU=1</code>).</li>
+              <li><strong>Light BVH</strong> — median split on the CPU, selection by power and distance with a composite PDF, and an emission cone per node so shadow rays are not spent on lights facing away.</li>
+              <li><strong>Emissive meshes as lights</strong> — triangles with emission enter the light BVH and the diffuse BSDF discards that emission so it is not counted twice; the cap is 8,192 triangles.</li>
+              <li><strong>Output</strong> — multilayer EXR with beauty, albedo, normal, position, AO, depth and motion; separate diffuse and specular passes that sum to the beauty; raw and denoised beauty together.</li>
+              <li><strong>Speed and memory</strong> — scene data moved to VRAM (4.4× faster), AOVs accumulated only on the first pass, blue noise R2 without correlation.</li>
+              <li><strong>Textures</strong> — mipmapped images with LOD from world-space differentials, sRGB per map type, HDR textures in half float.</li>
+              <li><strong>Render panel</strong> — a local UI at <code>:8765</code> to choose scene, quality and resolution (720p, 1080p, 4K), with a 1:1 zoom and an A/B of denoised versus raw.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.9</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Procedural noise ported from Blender, colour space per map</h2>
+            <ul>
+              <li>Noise node with the same Perlin and fBm as Blender, evaluated on the GPU instead of baked.</li>
+              <li>Per-map colour space: sRGB and linear are read from the map type instead of guessed.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.8</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Baked procedural materials, dielectric specular</h2>
+            <ul>
+              <li>Procedural chains the engine cannot evaluate are baked once at export and written as textures.</li>
+              <li>Separate specular lobe for dielectrics, with the Fresnel split between diffuse and specular.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.7</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Caustics by photon mapping on the CPU</h2>
+            <ul>
+              <li>Photon mapping pass on the CPU for caustics, with a glass prism scene to test it.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.6</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Multi-scale glare and bloom</h2>
+            <ul>
+              <li>Multi-scale glare in post-processing, later made optional and off by default for EXR output.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.5</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Instancing and format rejection</h2>
+            <ul>
+              <li>Instanced meshes in the scene format (BTR3), with older formats rejected instead of misread.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.4</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Normal maps</h2>
+            <ul>
+              <li>Tangent-space normal maps with a TBN frame derived from UVs.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.3</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Diffuse textures with UVs</h2>
+            <ul>
+              <li>Scene format v2 (BTR2): diffuse textures sampled through UV coordinates.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.2</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Blender add-on</h2>
+            <ul>
+              <li>The add-on registers BlendTrace as a render engine in Blender, with a panel for samples and denoise.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.1</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Rough glass</h2>
+            <ul>
+              <li>Rough dielectric glass using VNDF sampling, with the ray offset corrected at the surface.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">1.0</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Dielectric glass</h2>
+            <ul>
+              <li>Refraction, Fresnel and total internal reflection; the scene format grows to 13 floats per material.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.9</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Subsurface scattering</h2>
+            <ul>
+              <li>SSS approximated by diffuse transmission (10 floats per material), with wax as the test scene.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.8</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Multiscattering compensation</h2>
+            <ul>
+              <li>GGX multiscattering energy compensation after Turquin, so rough metals stop losing energy.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.7</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Volumetrics</h2>
+            <ul>
+              <li>Delta tracking with isotropic next-event estimation inside participating media.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.6</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>AgX tone mapping</h2>
+            <ul>
+              <li>Optional AgX view transform, verified against Blender.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.5</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Importance light sampling</h2>
+            <ul>
+              <li>Light selection by importance through a CDF, with K=8 stratified samples.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.4</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>À-trous denoiser</h2>
+            <ul>
+              <li>Edge-aware à-trous filter guided by albedo and normal AOVs.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.3</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>BVH and the first MIS</h2>
+            <ul>
+              <li>SAH BVH (2.6× faster), GGX VNDF sampling, multiple importance sampling, bounded Russian roulette and firefly clamping.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.2</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>Vulkan path tracer</h2>
+            <ul>
+              <li>Path tracing in Vulkan compute with Mitchell blue noise, plus a CPU fallback backend.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">0.1</span>
+            <time datetime="2026-12-04">4 December 2026</time>
+            <span class="badge rel">release</span>
+          </div>
+          <div>
+            <h2>First engine</h2>
+            <ul>
+              <li>Render engine in C++ with a Blender scene exporter and a working Cornell box.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="cl-note">Development continued after 1.9 without a new number on purpose: the changes of 5–9 December alter the scene format and the add-on interface. The next numbered release will follow semantic versioning. Dates are the commit dates of <code>master</code>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>Build 1.9 · add-on 1.7.1 · scene format BTRI 17</span>
+      <span><a href="index.html">Back to DeluxeCore</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
