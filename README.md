@@ -4,7 +4,7 @@ Product site for **DeluxeCore**, an independent, in-development physically based
 path tracer for Blender. Static HTML, CSS and a few lines of JavaScript. No
 frameworks, no build step, no tracking, no third-party scripts.
 
-Live: https://blenderdeluxe.github.io/deluxecore-web/
+Live: https://deluxecorerender.on-forge.com/
 
 ## What is in here
 

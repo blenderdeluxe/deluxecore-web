@@ -2,34 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://blenderdeluxe.github.io/deluxecore-web/</loc>
+    <loc>https://deluxecorerender.on-forge.com/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/vidrio.jpg</image:loc>
+      <image:loc>https://deluxecorerender.on-forge.com/assets/img/gallery/vidrio.jpg</image:loc>
       <image:title>Glass with dispersion, rendered with DeluxeCore</image:title>
       <image:caption>Coloured glass spheres with refraction, absorption and dispersion</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/cornell.jpg</image:loc>
+      <image:loc>https://deluxecorerender.on-forge.com/assets/img/gallery/cornell.jpg</image:loc>
       <image:title>Cornell box validation render</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/metales.jpg</image:loc>
+      <image:loc>https://deluxecorerender.on-forge.com/assets/img/gallery/metales.jpg</image:loc>
       <image:title>Chrome, gold and silver spheres under an area light</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/interior.jpg</image:loc>
+      <image:loc>https://deluxecorerender.on-forge.com/assets/img/gallery/interior.jpg</image:loc>
       <image:title>Interior with wallpaper and 25 area lights</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://blenderdeluxe.github.io/deluxecore-web/assets/img/gallery/instancias.jpg</image:loc>
+      <image:loc>https://deluxecorerender.on-forge.com/assets/img/gallery/instancias.jpg</image:loc>
       <image:title>Instancing: one mesh, many transforms</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://blenderdeluxe.github.io/deluxecore-web/changelog.html</loc>
+    <loc>https://deluxecorerender.on-forge.com/changelog.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
