@@ -35,7 +35,7 @@ One source of truth per number, and they must match the engine repository:
   whose message starts with `vX.Y`.
 - **Development build** (`dev-YYYY.MM.DD`) — commit date of `master` for the
   snapshot currently deployed.
-- **Blender add-on** (`1.7.3`) — `bl_info["version"]` in
+- **Blender add-on** (`1.7.4`) — `bl_info["version"]` in
   `tools/blendtrace_addon.py`.
 - **Scene format** (`BTRI 17`) — the identifier accepted by
   `src/vulkan_render.cpp`.

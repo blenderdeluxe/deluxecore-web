@@ -71,10 +71,30 @@
           <div><dt><code>BTRI n</code></dt><dd>scene format identifier</dd></div>
           <div><dt>Current</dt><dd>1.9 · BTRI 17</dd></div>
         </dl>
-        <p class="spec-foot">A numbered release marks a milestone that was rendered, compared and signed off. A snapshot is simply the state of <code>master</code> that day: it can add features, change the <code>.btr</code> format and introduce regressions. The Blender add-on carries its own number (1.7.3) because it is distributed as a single file and can be updated on its own.</p>
+        <p class="spec-foot">A numbered release marks a milestone that was rendered, compared and signed off. A snapshot is simply the state of <code>master</code> that day: it can add features, change the <code>.btr</code> format and introduce regressions. The Blender add-on carries its own number (1.7.4) because it is distributed as a single file and can be updated on its own.</p>
       </aside>
 
       <div class="cl-list">
+
+        <article class="release">
+          <div class="release-meta">
+            <span class="ver">dev-2026.12.10</span>
+            <time datetime="2026-12-10">10 December 2026</time>
+            <span class="badge dev">add-on 1.7.4</span>
+          </div>
+          <div>
+            <h2>Correctness pass: the filter tails, the instance tree and the matte</h2>
+            <ul>
+              <li><strong>Blackman-Harris no longer piles samples at the edges.</strong> Inverting the CDF with Newton starting at <code>t = u</code> oscillated in the tails: with <code>u = 0.01</code> the first step jumped to +58 and the clamp bounced between 0 and 1. The sampler now starts at 0.5, keeps the root bracketed and exits when it converges; the distribution is smooth (CDF error under 4e-4) and Cornell's mean does not move (100.508 / 100.512 / 100.510 for Blackman-Harris, Gaussian and box).</li>
+              <li><strong>Gaussian sampling is two-dimensional.</strong> The old code built a Box-Muller pair from a single scalar and returned 0.0 when six attempts failed, which left a spike in the centre; the radius now comes from the inverse Rayleigh CDF using both blue-noise channels, with sigma = width/4 — Cycles' convention.</li>
+              <li><strong>The instance tree is a tree again.</strong> <code>construir_tlas</code> never reset <code>hijos[1]</code> on split, so every node read as a leaf and the TLAS walked all instances linearly. The instances are also reordered to match the sorted index, and world traversal now uses the world triangle count, so a fully instanced scene no longer traces the first BLAS as if it sat at the origin. Verified pixel-identical output on the instancing scene with a fixed seed.</li>
+              <li><strong>Cryptomatte manifest prefix fixed.</strong> The layer id is the first seven hex digits of the hash (<code>hash >> 4</code>); it was masks of the last digits, so Blender could not match the manifest. Now <code>ViewLayer.CryptoObject</code> resolves to <code>542cafa</code>.</li>
+              <li><strong><em>Convert materials</em> is now <em>Validate materials</em>.</strong> The converter was cosmetic and destructive — it dropped roughness, normal, bump, coat and sheen links. The validator lists, per material, the surface it detected and the nodes the exporter cannot translate (console and <code>DeluxeCore_validacion.txt</code>).</li>
+              <li><strong>Per-View-Layer passes</strong>: <code>BTR_PASSES</code> and the Cryptomatte ranks are computed inside the render for the active layer; writing them to <code>os.environ</code> made the last layer overwrite the others.</li>
+              <li><strong>Position and Vector passes</strong> are registered, and the exporter follows the Texture Coordinate output that actually feeds each socket and the Mapping that feeds the base-colour texture.</li>
+            </ul>
+          </div>
+        </article>
 
         <article class="release">
           <div class="release-meta">
