@@ -29,6 +29,20 @@ a:hover{text-decoration:underline}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
 .narrow{max-width:780px}
 
+/* ---------- barra de estado del proyecto ---------- */
+.devbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 16px;
+  background:rgba(255,138,61,.10);border-bottom:1px solid rgba(255,138,61,.22);
+  font:600 .7rem/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#ffc9a3}
+.devbar .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto;
+  box-shadow:0 0 0 3px rgba(255,138,61,.16);animation:devpulse 2.6s ease-in-out infinite}
+.devbar .note{font:400 .72rem/1.2 var(--font);letter-spacing:.01em;text-transform:none;color:var(--muted-2)}
+@keyframes devpulse{0%,100%{opacity:1}50%{opacity:.4}}
+@media (max-width:720px){
+  .devbar{padding:6px 12px;font-size:.64rem;letter-spacing:.11em}
+  .devbar .note{display:none}
+}
+@media (prefers-reduced-motion:reduce){.devbar .dot{animation:none}}
+
 /* ---------- header ---------- */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.88);
   backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
